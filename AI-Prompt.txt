@@ -1,0 +1,36 @@
+Can you make a custom dashbaord for ldap?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on charles-nano-2-desktop to test
+Prompt me for charles-nano-2-desktop creds if you don't have them
+charles-nano-2-desktop is accable via tailscale
+dashbaord to display a full heatmap of all ldap configs
+ldap configus to be displaied too by list and group
+ldap users displayed 
+user should be able to recofigure ldap configs and settings
+evertyhing should be readonly
+give dashboard icon 
+give dasobaord ico file
+dashboard should be to docker deployiable
+the web i/f should have a login using a group
+
+# Secondary
+
+
+pubish git resullts and comments  
+
+can you make it so you can edit the creds of the device
+
+make the dashboardd with mobile
+
+give this plugin an icon  
+
+publish this plugin to hacs or marketplace 
+
+can you give this app an icon, per vlan stats and allow the user to reconfigure the plugin
+
+the web i/f should have a login using a group
+
+## 
+# agy   --dangerously-skip-permissions
+agy --conversation=799508ac-248d-42a7-aa5a-55f2823ede07

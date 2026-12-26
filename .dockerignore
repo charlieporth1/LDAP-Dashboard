@@ -1,0 +1,9 @@
+.git
+.gitignore
+data/
+.env
+*.pyc
+__pycache__/
+AI-Prompt.txt
+README.md
+AI-Changelog.md

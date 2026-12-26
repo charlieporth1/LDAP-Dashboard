@@ -1,0 +1,42 @@
+services:
+  ldap-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ldap-dashboard
+    image: ldap-dashboard:latest
+    restart: unless-stopped
+    ports:
+      - "${LDAP_DASHBOARD_PORT:-8080}:8080"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATA_DIR: /app/data
+      LDAP_DASHBOARD_MODE: ${LDAP_DASHBOARD_MODE:-demo}
+      LDAP_SERVER_LABEL: ${LDAP_SERVER_LABEL:-Homelab Directory}
+      LDAP_SERVER_TYPE: ${LDAP_SERVER_TYPE:-auto}
+      LDAP_HOST: ${LDAP_HOST:-}
+      LDAP_PORT: ${LDAP_PORT:-389}
+      LDAP_USE_SSL: ${LDAP_USE_SSL:-false}
+      LDAP_USE_STARTTLS: ${LDAP_USE_STARTTLS:-false}
+      LDAP_VERIFY_TLS: ${LDAP_VERIFY_TLS:-true}
+      LDAP_ANONYMOUS_BIND: ${LDAP_ANONYMOUS_BIND:-false}
+      LDAP_BIND_DN: ${LDAP_BIND_DN:-cn=readonly,dc=example,dc=local}
+      LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD:-}
+      LDAP_BASE_DN: ${LDAP_BASE_DN:-dc=example,dc=local}
+      LDAP_CONFIG_DN: ${LDAP_CONFIG_DN:-cn=config}
+      LDAP_ENABLE_CONFIG_SEARCH: ${LDAP_ENABLE_CONFIG_SEARCH:-true}
+      LDAP_MAX_ENTRIES: ${LDAP_MAX_ENTRIES:-500}
+      LDAP_REFRESH_INTERVAL: ${LDAP_REFRESH_INTERVAL:-60}
+      AUTH_ENABLED: ${AUTH_ENABLED:-true}
+      AUTH_ALLOWED_GROUPS: ${AUTH_ALLOWED_GROUPS:-admins,readonly-auditors}
+      AUTH_SESSION_HOURS: ${AUTH_SESSION_HOURS:-12}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      DEMO_AUTH_PASSWORD: ${DEMO_AUTH_PASSWORD:-}
+    volumes:
+      - ./data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
