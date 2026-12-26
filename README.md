@@ -6,6 +6,10 @@ A modern, Docker-deployable, **strictly read-only** LDAPv3 observability dashboa
   <img src="app/static/icon.svg" alt="LDAP Dashboard Icon" width="96" height="96" />
 </p>
 
+<p align="center">
+  <a href="https://hub.docker.com/r/otihoith/ldap-dashboard">Docker Hub: otihoith/ldap-dashboard</a>
+</p>
+
 ## Features
 
 - **Full Configuration Heatmap**
@@ -42,6 +46,31 @@ LDAP directory data is **always strictly read-only**:
 3. The `ldap_read_only` flag in settings is enforced as `Literal[True]` at validation time and cannot be disabled through the API or UI.
 4. Proposed config edits in the **LDIF Diff** view are compared in memory only and exported as a downloadable preview labeled `# READ-ONLY EXPORT — NOT APPLIED TO LDAP`.
 5. Bind passwords are stored only in `./data/settings.json` (mode `0600`) and are always masked (`********`) in API responses.
+
+## Docker Image
+
+Pre-built images are published on Docker Hub: **https://hub.docker.com/r/otihoith/ldap-dashboard**
+
+Pull the latest image:
+
+```bash
+docker pull otihoith/ldap-dashboard:latest
+```
+
+Run it directly with Docker:
+
+```bash
+docker run -d \
+  --name ldap-dashboard \
+  --restart unless-stopped \
+  -p 8080:8080 \
+  -v ./data:/app/data \
+  --security-opt no-new-privileges:true \
+  --cap-drop ALL \
+  otihoith/ldap-dashboard:latest
+```
+
+Open **http://localhost:8080** in your browser.
 
 ## Quick Start (Docker Compose)
 

@@ -31,6 +31,9 @@ can you give this app an icon, per vlan stats and allow the user to reconfigure 
 
 the web i/f should have a login using a group
 
+can you add ref to the docker image url  and how to pull the docker image at https://hub.docker.com/r/otihoith/ldap-dashboard
 ## 
 # agy   --dangerously-skip-permissions
 agy --conversation=799508ac-248d-42a7-aa5a-55f2823ede07
+
+
